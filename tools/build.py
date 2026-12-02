@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 import glob
 import os
+from pathlib import Path
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def three_classic():
-    src = open(os.path.join(ROOT, 'vendor', 'three.module.min.js'), encoding='utf-8').read()
+    src = (Path(ROOT) / 'vendor/three.module.min.js').read_text(encoding='utf-8')
     i = src.rfind('export{')
     j = src.rfind('}')
     body, names = src[:i], src[i + 7:j]
@@ -29,14 +30,14 @@ def three_classic():
 def game():
     parts = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'src', '*.js'))):
-        parts.append(open(path, encoding='utf-8').read())
+        parts.append(Path(path).read_text(encoding='utf-8'))
     code = "(function(){\n'use strict';\n" + '\n'.join(parts) + '\n})();'
     assert '</script' not in code
     return code
 
 
 def main():
-    shell = open(os.path.join(ROOT, 'src', 'shell.html'), encoding='utf-8').read()
+    shell = (Path(ROOT) / 'src/shell.html').read_text(encoding='utf-8')
     html = shell.replace('/*__THREE__*/', three_classic()).replace('/*__GAME__*/', game())
     outs = [os.path.join(ROOT, 'index.html')] + sys.argv[1:]
     for out in outs:

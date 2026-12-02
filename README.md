@@ -38,7 +38,7 @@ The game needs no input. Your first command puts you in charge, and the AI comma
 | Hover a pad or tower | Highlight it and show its range |
 | Click or tap an empty pad | Open the build menu |
 | Click or tap a tower | Upgrade or sell |
-| `1` to `4` | Pick a tower kind |
+| `1` to `4` | Build on the selected or hovered empty pad, or arm a tower kind |
 | `U` | Upgrade the hovered or selected tower |
 | `X` | Sell the selected tower (press twice, or click Sell twice, to confirm) |
 | `Space` | Call the next wave early |
@@ -108,6 +108,15 @@ This joins `src/*.js` into `index.html` and inlines three.js from `vendor/`.
 | `src/80-audio.js` | Synthesized sound |
 | `src/90-main.js` | Camera and main loop |
 | `tools/` | Build script and test tools |
+
+## Regression tests
+
+Run `python3 tests/run.py` with Chromium or Chrome Headless Shell installed.
+Set `CHROME` to the browser executable if it is outside the standard search path.
+The tests use fresh browser profiles, load the shipped HTML offline, and check
+that it matches the source. The crowd test replays the same seeded battle with
+a spatial index and an exhaustive search, compares unit positions and health,
+and checks the number of candidates examined.
 
 ## Development tools
 
